@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Frahm 4500 IoT",
+        "description": "Enter the amplifier's private LAN address and Tuya credentials.",
+        "data": {
+          "host": "LAN address",
+          "device_id": "Tuya device ID",
+          "local_key": "Tuya local key"
+        }
+      },
+      "reconfigure": {
+        "title": "Update amplifier address",
+        "data": {
+          "host": "LAN address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not read the amplifier. Check the LAN address, device ID, and local key.",
+      "required_fields": "Complete the required fields."
+    },
+    "abort": {
+      "already_configured": "This amplifier is already configured.",
+      "reconfigure_successful": "Amplifier address updated."
+    }
+  },
+  "services": {
+    "synchronize_volume": {
+      "name": "Synchronize volume",
+      "description": "Set the estimated level from the amplifier display without sending a device command.",
+      "fields": {
+        "level": {
+          "name": "Physical volume",
+          "description": "The displayed level from 0 to 30."
+        }
+      }
+    },
+    "configure_volume": {
+      "name": "Configure volume",
+      "description": "Save the estimated volume limit and command spacing.",
+      "fields": {
+        "limit": {
+          "name": "Maximum volume",
+          "description": "The highest level Home Assistant can request."
+        },
+        "delay_ms": {
+          "name": "Command interval",
+          "description": "Delay between relative commands in milliseconds."
+        }
+      }
+    },
+    "invalidate_volume": {
+      "name": "Invalidate volume reference",
+      "description": "Clear the estimated level until it is synchronized again."
+    },
+    "toggle_mute": {
+      "name": "Toggle mute",
+      "description": "Press the amplifier's mute button once."
+    },
+    "cycle_eq": {
+      "name": "EQ",
+      "description": "Advance to the next amplifier EQ preset."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Frahm LAN communication",
+        "description": "Persistent mode listens for device events. Set status polling to 0 for heartbeat and on-demand updates only.",
+        "data": {
+          "event_mode": "Persistent event-driven mode",
+          "poll_interval": "Status polling interval (seconds)",
+          "heartbeat_interval": "Idle heartbeat interval (seconds)"
+        }
+      }
+    },
+    "error": {
+      "invalid_poll_interval": "Enter 5 to 3600 seconds, or 0 with event-driven mode.",
+      "invalid_heartbeat_interval": "Enter a whole number from 5 to 30 seconds."
+    }
+  }
+}

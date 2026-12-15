@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+.private/
+.venv/
+.pytest_cache/
+dist/
+.env
+.env.*
+.storage/
+secrets.yaml
+*.dpapi*
+*.log
+snapshot*.json
+devices.json
+tuya-raw.json
+tinytuya.json

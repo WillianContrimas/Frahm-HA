@@ -1,0 +1,26 @@
+name: Bug report
+description: Report a reproducible issue with the community Frahm integration.
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Home Assistant and Frahm integration versions
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Amplifier model and firmware version
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps, expected behavior, and actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Redacted Frahm log excerpt
+      description: Remove local keys, account details, device IDs, addresses, and credentials.

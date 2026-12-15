@@ -1,0 +1,15 @@
+{
+  "domain": "frahm_amp",
+  "name": "Frahm Amplifier",
+  "categories": ["media_entertainment.speakers_audio"],
+  "codeowners": ["@WillianContrimas"],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "dependencies": ["http"],
+  "documentation": "https://github.com/WillianContrimas/Frahm-HA#readme",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/WillianContrimas/Frahm-HA/issues",
+  "requirements": ["tinytuya==1.21.2"],
+  "version": "0.1.0"
+}

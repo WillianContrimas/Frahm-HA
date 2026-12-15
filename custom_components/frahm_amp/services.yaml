@@ -1,0 +1,51 @@
+synchronize_volume:
+  target:
+    entity:
+      domain: media_player
+      integration: frahm_amp
+  fields:
+    level:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 30
+          step: 1
+          mode: box
+configure_volume:
+  target:
+    entity:
+      domain: media_player
+      integration: frahm_amp
+  fields:
+    limit:
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 30
+          step: 1
+          mode: box
+    delay_ms:
+      required: true
+      selector:
+        number:
+          min: 100
+          max: 2000
+          step: 1
+          mode: box
+invalidate_volume:
+  target:
+    entity:
+      domain: media_player
+      integration: frahm_amp
+toggle_mute:
+  target:
+    entity:
+      domain: media_player
+      integration: frahm_amp
+cycle_eq:
+  target:
+    entity:
+      domain: media_player
+      integration: frahm_amp

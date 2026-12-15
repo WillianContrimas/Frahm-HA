@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Frahm 4500 IoT",
+        "description": "Informe o endereço na rede local e as credenciais Tuya do amplificador.",
+        "data": {
+          "host": "Endereço na rede local",
+          "device_id": "ID Tuya do dispositivo",
+          "local_key": "Chave local Tuya"
+        }
+      },
+      "reconfigure": {
+        "title": "Atualizar endereço do amplificador",
+        "data": {
+          "host": "Endereço na rede local"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Não foi possível ler o amplificador. Confira o endereço, o ID e a chave local.",
+      "required_fields": "Preencha os campos obrigatórios."
+    },
+    "abort": {
+      "already_configured": "Este amplificador já está configurado.",
+      "reconfigure_successful": "Endereço do amplificador atualizado."
+    }
+  },
+  "services": {
+    "synchronize_volume": {
+      "name": "Sincronizar volume",
+      "description": "Atualiza a estimativa com o volume mostrado no amplificador, sem enviar um comando de volume.",
+      "fields": {
+        "level": {
+          "name": "Volume físico",
+          "description": "O nível mostrado no amplificador, de 0 a 30."
+        }
+      }
+    },
+    "configure_volume": {
+      "name": "Configurar volume",
+      "description": "Salva o limite de volume estimado e o intervalo entre comandos.",
+      "fields": {
+        "limit": {
+          "name": "Volume máximo",
+          "description": "O maior nível que o Home Assistant pode solicitar."
+        },
+        "delay_ms": {
+          "name": "Intervalo entre comandos",
+          "description": "Tempo entre comandos relativos, em milissegundos."
+        }
+      }
+    },
+    "invalidate_volume": {
+      "name": "Limpar referência de volume",
+      "description": "Apaga a estimativa até que o volume seja sincronizado novamente."
+    },
+    "toggle_mute": {
+      "name": "Alternar mudo",
+      "description": "Aciona o botão de mudo do amplificador uma vez."
+    },
+    "cycle_eq": {
+      "name": "EQ",
+      "description": "Avança para o próximo preset do equalizador do amplificador."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Comunicação local do Frahm",
+        "description": "O modo persistente recebe eventos do dispositivo. Use intervalo de consulta 0 para manter apenas o heartbeat e as leituras sob demanda.",
+        "data": {
+          "event_mode": "Modo persistente orientado a eventos",
+          "poll_interval": "Intervalo entre consultas de estado (segundos)",
+          "heartbeat_interval": "Intervalo de heartbeat em repouso (segundos)"
+        }
+      }
+    },
+    "error": {
+      "invalid_poll_interval": "Informe um número inteiro de 5 a 3600 segundos, ou 0 no modo persistente.",
+      "invalid_heartbeat_interval": "Informe um número inteiro de 5 a 30 segundos."
+    }
+  }
+}
