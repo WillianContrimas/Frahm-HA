@@ -184,7 +184,7 @@ class HomeAssistantTests(unittest.IsolatedAsyncioTestCase):
 class ReleaseTests(unittest.TestCase):
     def test_package_and_translations(self):
         manifest = json.loads((COMPONENT / "manifest.json").read_text(encoding="utf-8-sig"))
-        self.assertEqual(manifest["version"], "0.1.0")
+        self.assertEqual(manifest["version"], "0.1.1")
         self.assertEqual(manifest["domain"], COMPONENT.name)
         self.assertTrue((COMPONENT / "frontend/frahm-amplifier-card.js").is_file())
         for name, size in (("icon.png", 256), ("icon@2x.png", 512), ("dark_icon.png", 256), ("dark_icon@2x.png", 512)):

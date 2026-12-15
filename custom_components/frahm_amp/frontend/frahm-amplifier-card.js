@@ -55,7 +55,6 @@ ha-card {
 }
 header, footer, .row, .display-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 header small { display: block; margin-top: 5px; color: var(--muted); font-size: clamp(.62rem, 2.5cqw, .8rem); }
-.brand { display: block; width: clamp(110px, 47cqw, 190px); height: auto; color: var(--text); }
 .wordmark { display: flex; gap: 8px; align-items: center; color: var(--text); font-weight: var(--ha-font-weight-bold, 700); }
 button {
   background: var(--surface); color: var(--text); border: 1px solid var(--divider);
@@ -132,16 +131,8 @@ footer { font-size: .82rem; }
 [hidden] { display: none !important; }
 `,
       '</style><ha-card>',
-      '<header><div><span class="wordmark" id="wordmark">', icon("audio-video"), 'Frahm</span>',
-      '<svg class="brand" id="brand" viewBox="0 0 375 58" role="img" aria-label="Frahm" hidden>',
-      '<defs><filter id="logo-luminance" color-interpolation-filters="sRGB">',
-      '<feColorMatrix type="saturate" values="0"/><feComponentTransfer>',
-      '<feFuncR type="linear" slope="3.5" intercept="-0.7"/><feFuncG type="linear" slope="3.5" intercept="-0.7"/>',
-      '<feFuncB type="linear" slope="3.5" intercept="-0.7"/></feComponentTransfer></filter>',
-      '<mask id="logo-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="375" height="58">',
-      '<image id="logo" x="-50" y="-20" width="1064" height="1478" filter="url(#logo-luminance)"/>',
-      '</mask></defs><rect width="375" height="58" fill="currentColor" mask="url(#logo-mask)"/></svg>',
-      '<small id="subtitle">SLIM 4500 IoT · SMART AUDIO</small></div>',
+      '<header><div><span class="wordmark">', icon("audio-video"), 'Frahm SLIM 4500 IoT</span>',
+      '<small id="subtitle">SMART AUDIO</small></div>',
       button("power","Power","power").replace('id="power"', 'id="power" class="power"'),'</header>',
       '<div class="display"><div class="display-top"><span>DIGITAL AUDIO SYSTEM</span><span id="wifi"></span></div>',
       '<div class="readout"><div><div class="source" id="source"></div><div class="display-meta" id="meta"></div></div><div class="quantity" aria-live="polite"><small id="level-label">VOL</small><strong id="level">--</strong></div></div>',
@@ -190,10 +181,6 @@ footer { font-size: .82rem; }
     this.el("gear").onclick = () => this.toggleSettings(this.el("settings").hidden);
     this.el("close").onclick = () => { this.toggleSettings(false); this.el("gear").focus(); };
     this.el("invalidate").onclick = () => this.call("invalidate_volume", {}, "frahm_amp");
-    this.el("logo").onerror = () => {
-      this.el("brand").setAttribute("hidden", "");
-      this.el("wordmark").hidden = false;
-    };
     this.el("sync").onsubmit = (event) => {
       event.preventDefault();
       this.call("synchronize_volume", { level: this.el("reference").valueAsNumber }, "frahm_amp");
@@ -242,14 +229,6 @@ footer { font-size: .82rem; }
       this.last = null;
     }
     this.config = config;
-    const logo = config.logo_url;
-    if (this.logo !== logo) {
-      this.logo = logo;
-      this.el("brand").toggleAttribute("hidden", !logo);
-      this.el("wordmark").hidden = Boolean(logo);
-      if (logo) this.el("logo").setAttribute("href", logo);
-      else this.el("logo").removeAttribute("href");
-    }
     this.render();
   }
 
@@ -315,7 +294,7 @@ footer { font-size: .82rem; }
     const limit = attrs.frahm_volume_limit ?? VOLUME_MAX;
     const level = offline ? ref : this.#volumePreview ?? ref;
     if (Number.isInteger(ref) || offline) this.lastStep = null;
-    this.el("subtitle").textContent = this.config.name || "SLIM 4500 IoT · SMART AUDIO";
+    this.el("subtitle").textContent = this.config.name || "SMART AUDIO";
     this.el("source").textContent = this.off ? "STANDBY" : (source || "NO INPUT").toUpperCase();
     this.el("meta").textContent = [attrs.sound_mode && "EQ · " + attrs.sound_mode.toUpperCase(),
       this.muted && "MUTED", offline && this.last && "LAST KNOWN"].filter(Boolean).join(" · ");

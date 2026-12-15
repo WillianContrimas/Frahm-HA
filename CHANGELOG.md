@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.1.1
+
+- Use plain model text and a generic audio icon on the dashboard card. Older card configurations with a custom logo now display the standard header.
+
 ## v0.1.0
 
 Initial public release candidate of the unofficial Frahm 4500 IoT integration.
