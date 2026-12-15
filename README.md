@@ -4,6 +4,8 @@
 
 An **unofficial community integration** for the Frahm SLIM 4500 IoT. It adds a local media player and a theme-aware Lovelace card. This project is independent of Frahm, Tuya, and Home Assistant.
 
+![Frahm dashboard card in Home Assistant](docs/images/frahm-card.png)
+
 ## Compatibility
 
 - Home Assistant Core 2026.12.2 or newer. Development hardware testing used Home Assistant OS and a Frahm SLIM 4500 IoT with Tuya LAN protocol 3.4.
